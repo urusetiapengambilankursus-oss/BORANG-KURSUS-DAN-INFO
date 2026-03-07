@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Rasmi Kompetensi Elektrik | IKBN Kinarut</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Plus Jakarta Sans for Corporate Modern Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for Glassmorphism and Transitions */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Background Image Slideshow Styles */
+        .hero-slideshow {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-color: #0f172a; /* Fallback color */
+        }
+        .hero-slideshow .slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: slideFade 18s infinite;
+        }
+        /* Gambar fail tempatan yang tuan berikan */
+        .hero-slideshow .slide:nth-child(1) {
+            background-image: url('33333.jpeg');
+            animation-delay: 0s;
+        }
+        .hero-slideshow .slide:nth-child(2) {
+            background-image: url('44444.jpeg');
+            animation-delay: 6s;
+        }
+        .hero-slideshow .slide:nth-child(3) {
+            background-image: url('11111111.jpeg');
+            animation-delay: 12s;
+        }
+        @keyframes slideFade {
+            0% { opacity: 0; transform: scale(1); }
+            15% { opacity: 0.45; }
+            33% { opacity: 0.45; }
+            48% { opacity: 0; transform: scale(1.05); } 
+            100% { opacity: 0; transform: scale(1); }
+        }
+        /* Overlay Gelap Untuk Memastikan Tulisan Jelas */
+        .hero-overlay {
+            background-color: rgba(15, 23, 42, 0.75); 
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,0.8) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,0.6) 0, transparent 50%);
+        }
+
+        /* FAQ Accordion Transition */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out, padding 0.3s ease;
+        }
+        .faq-active .faq-content {
+            max-height: 1000px;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-active .faq-icon {
+            transform: rotate(180deg);
+        }
+        #backToTop {
+            display: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        /* Modal Animation */
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        body.modal-active {
+            overflow-x: hidden;
+            overflow-y: hidden !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 relative">
+
+    <!-- Scroll Progress Bar (Smart Feature) -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-blue-400 to-cyan-300 z-[100] transition-all duration-150" style="width: 0%;"></div>
+
+    <!-- Top Notice / Amaran -->
+    <div class="bg-red-600 dark:bg-red-700 text-white px-4 py-2.5 sm:py-3 relative z-[60] shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-center text-center">
+            <p class="text-[10px] sm:text-xs md:text-sm font-bold leading-snug tracking-widest uppercase">
+                <i data-lucide="alert-triangle" class="inline-block w-4 h-4 sm:w-5 sm:h-5 mr-1 sm:mr-2 mb-0.5 animate-pulse text-yellow-300"></i>
+                Sila baca syarat-syarat terlebih dahulu baru isi borang. Pastikan kursus yang anda pohon adalah tepat. Kegagalan melakukannya boleh menyebabkan permohonan Tuan/Puan tidak dapat diproses.
+            </p>
+        </div>
+    </div>
+
+    <!-- Top Bar: Authority Logos & Dark Mode Toggle -->
+    <div class="bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4 md:space-x-6">
+                    <div class="bg-white p-1.5 rounded-lg shadow-sm">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Coat_of_arms_of_Malaysia.svg/200px-Coat_of_arms_of_Malaysia.svg.png" alt="Jata Negara" class="h-8 md:h-10 w-auto object-contain">
+                    </div>
+                    <div class="bg-white p-1.5 rounded-lg shadow-sm">
+                        <img src="https://vectorise.net/logo/wp-content/uploads/2013/10/Logo-Kementerian-Belia-Sukan-KBS.png" alt="Logo KBS" class="h-8 md:h-10 w-auto object-contain">
+                    </div>
+                </div>
+                
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:block text-right mr-4">
+                        <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Portal Rasmi Jabatan Elektrik</p>
+                        <p class="text-xs font-bold text-navy-900 dark:text-white">IKBN KINARUT, SABAH</p>
+                    </div>
+                    <!-- Theme Toggle Button -->
+                    <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors border border-slate-200 dark:border-slate-700" aria-label="Toggle Dark Mode">
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block text-slate-200"></i>
+                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden text-gold-500"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-navy-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-white p-1.5 rounded-lg shadow-sm">
+                        <img src="https://www.mytc.gov.my/images/hotels/hotel_5083_dnemcnybk17qiszgkr56.png" alt="Logo IKBN" class="h-10 md:h-12 w-auto object-contain">
+                    </div>
+                    <div class="hidden sm:block border-l border-slate-300 dark:border-slate-700 pl-4">
+                    <span class="text-lg font-bold text-navy-900 dark:text-white block leading-none">IKBN KINARUT</span>
+                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Jabatan Elektrik</span>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold text-sm text-slate-600 dark:text-slate-300">
+                <a href="#langkah" class="hover:text-blue-600 dark:hover:text-gold-400 transition-colors py-2 nav-link">Cara Memohon</a>
+                <a href="#kursus" class="hover:text-blue-600 dark:hover:text-gold-400 transition-colors py-2 nav-link">Senarai Kursus</a>
+                <a href="#faq" class="hover:text-blue-600 dark:hover:text-gold-400 transition-colors py-2 nav-link">Soalan Lazim</a>
+                <a href="#lokasi" class="hover:text-blue-600 dark:hover:text-gold-400 transition-colors py-2 nav-link">Lokasi</a>
+                <a href="#daftar" class="bg-navy-900 dark:bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-navy-800 dark:hover:bg-blue-700 transition shadow-lg hover:shadow-xl">Daftar Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="text-white relative overflow-hidden bg-navy-950">
+        <!-- Kesan Gambar Slideshow Latar Belakang -->
+        <div class="hero-slideshow">
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+        </div>
+        <!-- Overlay Gelap (Supaya tulisan kekal jelas) -->
+        <div class="absolute inset-0 hero-overlay z-[1]"></div>
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 z-[2]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 py-20 md:py-32 relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="md:w-1/2 text-center md:text-left">
+                <div class="inline-flex items-center px-3 py-1 rounded-full border border-blue-400/30 bg-blue-500/10 text-blue-300 text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-sm">
+                    <span class="w-2 h-2 bg-blue-400 rounded-full mr-2 animate-pulse"></span> Pentauliahan ECoS
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-4 md:mb-6 tracking-tight">
+                    Khas untuk Peningkatan <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Kompetensi Elektrik</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 mb-8 md:mb-10 max-w-lg mx-auto md:mx-0 leading-relaxed drop-shadow-md">
+                    Tingkatkan kerjaya anda dengan sijil profesional yang diiktiraf industri. Kursus separuh masa bertauliah untuk masa depan yang cerah.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="https://drive.google.com/file/d/1715CZNVigrQBpf5nZ0Zne6Rne8xC8tUF/view" target="_blank" class="flex items-center justify-center bg-gold-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-gold-600 transition shadow-lg shadow-gold-500/20 group">
+                        <i data-lucide="download" class="mr-2 w-5 h-5 group-hover:translate-y-1 transition-transform"></i> Muat Turun Borang
+                    </a>
+                    <a href="#langkah" class="flex items-center justify-center px-8 py-4 rounded-xl font-bold border border-slate-600 hover:bg-white/10 transition text-slate-100 hover:text-white backdrop-blur-sm bg-white/5">
+                        Panduan Permohonan
+                    </a>
+                </div>
+            </div>
+
+            <!-- Status Card -->
+            <div class="md:w-1/2 flex justify-center md:justify-end">
+                <div class="glass-panel p-8 rounded-3xl w-full max-w-sm transform rotate-2 hover:rotate-0 transition-transform duration-500 shadow-2xl">
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="p-3 bg-blue-600/20 rounded-2xl">
+                            <i data-lucide="calendar-check" class="w-8 h-8 text-blue-400"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-bold rounded-full border border-green-500/30 uppercase">Dibuka Sekarang</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-[0.2em] mb-2">Status Pengambilan</p>
+                    <h3 class="text-3xl font-black text-navy-900 dark:text-white mb-2 uppercase">Sesi Kursus</h3>
+                    <div class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-gold-600 tracking-tighter">
+                        2026 - 2027
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700/50">
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 text-green-500 mt-0.5 flex-shrink-0"></i>
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">Pengambilan Sepanjang Tahun</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="infinity" class="w-4 h-4 mr-2 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">Tiada Tarikh Tutup Borang</span>
+                            </div>
+                            <div class="flex items-start bg-amber-50 dark:bg-amber-900/20 p-3 rounded-xl border border-amber-100 dark:border-amber-800/30">
+                                <i data-lucide="zap" class="w-4 h-4 mr-2 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0"></i>
+                                <span class="text-[10px] font-bold text-slate-700 dark:text-slate-300 leading-tight">
+                                    Kursus dijalankan <span class="text-amber-600 dark:text-amber-400 underline">SEGERA</span> apabila cukup kuota (20-25 orang).
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Step-by-Step Guide -->
+    <section id="langkah" class="py-24 bg-white dark:bg-navy-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 dark:text-blue-400 font-bold text-xs uppercase tracking-widest">Langkah Mudah</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-navy-900 dark:text-white mt-2 mb-4">Proses Pendaftaran</h2>
+                <div class="h-1.5 w-24 bg-gold-500 rounded-full mx-auto"></div>
+                <p class="mt-6 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto px-4">Sila ikuti 4 langkah di bawah dengan teliti. Elakkan memohon jika anda belum menyediakan dokumen dan Buku Log yang lengkap.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="card-hover p-6 rounded-3xl bg-slate-50 dark:bg-navy-900 border border-slate-100 dark:border-slate-800 relative overflow-hidden group flex flex-col h-full">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-8xl font-black text-slate-900 dark:text-white leading-none -mt-2 -mr-2">1</span>
+                    </div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div class="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-blue-600/20">
+                            <i data-lucide="eye" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-2">Semak Syarat</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4 flex-grow">
+                            Penting! Pastikan anda cukup umur, pengalaman, dan kelayakan akademik sebelum memohon.
+                        </p>
+                        <button onclick="toggleModal('modalSyarat')" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-800 flex items-center mt-auto">
+                            Lihat Syarat <i data-lucide="arrow-right" class="w-3 h-3 ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="card-hover p-6 rounded-3xl bg-slate-50 dark:bg-navy-900 border border-slate-100 dark:border-slate-800 relative overflow-hidden group flex flex-col h-full">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-8xl font-black text-slate-900 dark:text-white leading-none -mt-2 -mr-2">2</span>
+                    </div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div class="w-12 h-12 bg-amber-500 text-white rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-amber-500/20">
+                            <i data-lucide="folder-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-2">Sedia Dokumen</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4 flex-grow">
+                            Sediakan salinan IC, Sijil Akademik, Surat Majikan, dan paling utama <strong>Buku Log Pengalaman</strong> anda.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="card-hover p-6 rounded-3xl bg-slate-50 dark:bg-navy-900 border border-slate-100 dark:border-slate-800 relative overflow-hidden group flex flex-col h-full">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-8xl font-black text-slate-900 dark:text-white leading-none -mt-2 -mr-2">3</span>
+                    </div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div class="w-12 h-12 bg-gold-500 text-white rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-gold-500/20">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-2">Borang Fizikal</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4 flex-grow">
+                            Muat turun, cetak dan isikan borang permohonan fizikal ini dengan tulisan tangan.
+                        </p>
+                        <a href="https://drive.google.com/file/d/1715CZNVigrQBpf5nZ0Zne6Rne8xC8tUF/view" target="_blank" class="text-xs font-bold text-gold-600 dark:text-gold-400 hover:text-gold-700 flex items-center mt-auto">
+                            Muat Turun <i data-lucide="arrow-right" class="w-3 h-3 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="card-hover p-6 rounded-3xl bg-navy-900 dark:bg-slate-800 text-white border border-navy-800 dark:border-slate-700 relative overflow-hidden group shadow-xl transform md:-translate-y-2 flex flex-col h-full">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-8xl font-black text-white leading-none -mt-2 -mr-2">4</span>
+                    </div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div class="w-12 h-12 bg-green-500 text-white rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-green-500/20 animate-pulse">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Hantar Online</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed mb-4 flex-grow">
+                            Scan borang fizikal & dokumen anda menjadi PDF. Hantar melalui butang pautan borang (Google Form) di bawah.
+                        </p>
+                        <a href="#daftar" class="text-xs font-bold text-green-400 hover:text-white flex items-center mt-auto transition-colors">
+                            Hantar Sekarang <i data-lucide="arrow-right" class="w-3 h-3 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMART FEATURE: Semakan Kelayakan Interaktif -->
+    <section class="py-12 bg-blue-600 dark:bg-navy-900 text-white relative overflow-hidden border-t border-b border-blue-500 dark:border-slate-800">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <div class="mb-6">
+                <span class="bg-yellow-400 text-navy-900 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest inline-flex items-center shadow-lg mb-3">
+                    <i data-lucide="sparkles" class="w-3 h-3 mr-1"></i> Ciri Pintar AI
+                </span>
+                <h2 class="text-2xl md:text-3xl font-black mb-2">Keliru Pilih Kursus? Semak Kelayakan Pantas</h2>
+                <p class="text-blue-100 text-sm md:text-base">Pilih tahap sijil dan pengalaman kerja anda untuk melihat kursus mana yang paling sesuai.</p>
+            </div>
+            
+            <div class="bg-white dark:bg-navy-950 p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row gap-4 items-center border border-blue-400/30 dark:border-slate-700">
+                <select id="kelayakanAsas" class="w-full flex-1 p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm font-semibold transition-all shadow-sm">
+                    <option value="" disabled selected>-- Pilih Kelayakan Sijil Semasa --</option>
+                    <option value="spm">Tamat Tingkatan 5 / Tiada Kompetensi ST</option>
+                    <option value="pw2">Memiliki Sijil Pendawai (PW1/PW2)</option>
+                    <option value="a0">Memiliki Sijil Penjaga Jentera A0</option>
+                    <option value="a1">Memiliki Sijil Penjaga Jentera A1</option>
+                    <option value="a4">Memiliki Sijil Penjaga Jentera A4</option>
+                </select>
+                <select id="pengalamanKerja" class="w-full flex-1 p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm font-semibold transition-all shadow-sm">
+                    <option value="" disabled selected>-- Pengalaman Buku Log --</option>
+                    <option value="0">Tiada / Kurang 1 Tahun</option>
+                    <option value="1">1 hingga 2 Tahun</option>
+                    <option value="3">3 Tahun Ke Atas</option>
+                </select>
+                <button onclick="semakKelayakan()" class="w-full md:w-auto bg-gold-500 hover:bg-gold-400 text-navy-900 px-8 py-3.5 rounded-xl font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-gold-500/30 hover:shadow-gold-500/50 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center whitespace-nowrap">
+                    <i data-lucide="search" class="w-4 h-4 mr-2"></i> Semak
+                </button>
+            </div>
+
+            <!-- Hasil Semakan -->
+            <div id="hasilSemakan" class="mt-6 hidden bg-green-500/20 border border-green-400 text-green-100 p-5 rounded-2xl text-left text-sm backdrop-blur-sm transition-all duration-300 shadow-inner">
+                <!-- Data inserted via Javascript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses List -->
+    <section id="kursus" class="py-24 bg-slate-50 dark:bg-navy-900/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
+                <div>
+                    <span class="text-blue-600 dark:text-blue-400 font-bold text-xs uppercase tracking-widest">Senarai Program</span>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-navy-900 dark:text-white mt-2">Kursus Ditawarkan</h2>
+                </div>
+                <!-- Legend -->
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <div class="flex items-center text-xs font-bold text-slate-500 dark:text-slate-400">
+                        <span class="w-3 h-3 bg-blue-500 rounded-full mr-2"></span> Pendawaian
+                    </div>
+                    <div class="flex items-center text-xs font-bold text-slate-500 dark:text-slate-400">
+                        <span class="w-3 h-3 bg-gold-500 rounded-full mr-2"></span> Penjaga Jentera
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wiring (Blue Theme) -->
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <!-- PW2 -->
+                <div class="card-hover bg-white dark:bg-navy-900 p-8 rounded-3xl border-l-4 border-blue-500 shadow-sm dark:border-slate-700/50">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-2xl font-black text-navy-900 dark:text-white">Pendawai PW2</h3>
+                        </div>
+                        <span class="text-xl font-bold text-slate-700 dark:text-slate-300">RM 2,900<span class="text-sm font-semibold">.00</span></span>
+                    </div>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center text-sm text-slate-600 dark:text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4 mr-3 text-blue-500"></i> 240 Jam (Min. 6 Bulan)
+                        </div>
+                        <div class="flex items-center text-sm text-slate-600 dark:text-slate-400">
+                            <i data-lucide="user-check" class="w-4 h-4 mr-3 text-blue-500"></i> 18+ Thn, Warganegara, Tamat Tingkatan 5
+                        </div>
+                        <div class="flex items-center text-sm text-slate-600 dark:text-slate-400">
+                            <i data-lucide="briefcase" class="w-4 h-4 mr-3 text-blue-500"></i> 2 Tahun Pengalaman & Buku Log
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PW4 -->
+                <div class="card-hover bg-white dark:bg-navy-900 p-8 rounded-3xl border-l-4 border-blue-600 shadow-sm dark:border-slate-700/50">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-2xl font-black text-navy-900 dark:text-white">Pendawai PW4</h3>
+                        </div>
+                        <span class="text-xl font-bold text-slate-700 dark:text-slate-300">RM 2,900<span class="text-sm font-semibold">.00</span></span>
+                    </div>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center text-sm text-slate-600 dark:text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4 mr-3 text-blue-500"></i> 240 Jam (Min. 4 Bulan)
+                        </div>
+                        <div class="flex items-center text-sm text-slate-600 dark:text-slate-400">
+                            <i data-lucide="award" class="w-4 h-4 mr-3 text-blue-500"></i> Pegang PW1/PW2 (Min 1 Tahun)
+                        </div>
+                        <div class="flex items-center text-sm text-slate-600 dark:text-slate-400">
+                            <i data-lucide="briefcase" class="w-4 h-4 mr-3 text-blue-500"></i> 1 Tahun Pengalaman Fasa 3
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chargeman (Gold Theme) -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <!-- A0 -->
+                <div class="card-hover bg-white dark:bg-navy-900 p-6 rounded-3xl border-t-4 border-gold-500 shadow-sm dark:border-slate-700/50">
+                    <span class="text-gold-600 dark:text-gold-400 font-bold text-[10px] uppercase tracking-widest">Penjaga Jentera</span>
+                    <h3 class="text-lg font-black text-navy-900 dark:text-white mt-1 mb-2">A0</h3>
+                    <p class="text-2xl font-bold text-slate-700 dark:text-slate-300 mb-4">RM 4,100<span class="text-sm font-semibold">.00</span></p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        3 tahun pengalaman kerja. 480 Jam tempoh kursus.
+                    </p>
+                </div>
+                <!-- A1 -->
+                <div class="card-hover bg-white dark:bg-navy-900 p-6 rounded-3xl border-t-4 border-gold-500 shadow-sm dark:border-slate-700/50">
+                    <span class="text-gold-600 dark:text-gold-400 font-bold text-[10px] uppercase tracking-widest">Penjaga Jentera</span>
+                    <h3 class="text-lg font-black text-navy-900 dark:text-white mt-1 mb-2">A1</h3>
+                    <p class="text-2xl font-bold text-slate-700 dark:text-slate-300 mb-4">RM 4,500<span class="text-sm font-semibold">.00</span></p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Syarat: Pengalaman Talian Atas 1 tahun. Temuduga 2 peringkat.
+                    </p>
+                </div>
+                <!-- A4 -->
+                <div class="card-hover bg-white dark:bg-navy-900 p-6 rounded-3xl border-t-4 border-gold-500 shadow-sm dark:border-slate-700/50">
+                    <span class="text-gold-600 dark:text-gold-400 font-bold text-[10px] uppercase tracking-widest">Penjaga Jentera</span>
+                    <h3 class="text-lg font-black text-navy-900 dark:text-white mt-1 mb-2">A4</h3>
+                    <p class="text-2xl font-bold text-slate-700 dark:text-slate-300 mb-4">RM 5,000<span class="text-sm font-semibold">.00</span></p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Prasyarat A0/A1 + 1 tahun pengalaman Janakuasa Segerak.
+                    </p>
+                </div>
+                <!-- B0 -->
+                <div class="card-hover bg-navy-900 dark:bg-black p-6 rounded-3xl border-t-4 border-red-500 shadow-xl dark:border-red-900 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-20 h-20 bg-red-500/10 rounded-full blur-xl"></div>
+                    <span class="text-red-400 font-bold text-[10px] uppercase tracking-widest relative z-10">Penjaga Jentera</span>
+                    <h3 class="text-lg font-black text-white mt-1 mb-2 relative z-10">B0 11kV</h3>
+                    <p class="text-2xl font-bold text-slate-200 mb-4 relative z-10">RM 18,700<span class="text-sm font-semibold">.00</span></p>
+                    <p class="text-xs text-slate-400 leading-relaxed relative z-10">
+                        Pegang A4 + 2 tahun pengalaman VT. Kehadiran wajib 95%.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modules -->
+            <div class="bg-navy-900 dark:bg-black rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+                <div class="relative z-10">
+                    <h3 class="text-2xl md:text-3xl font-black text-white mb-8">Modul Khas</h3>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition flex flex-col h-full">
+                            <h4 class="font-bold text-blue-400 text-sm mb-1">Modul TAVR</h4>
+                            <p class="text-[10px] text-slate-300 mb-4 leading-tight">(Talian Atas Voltan Rendah)</p>
+                            <div class="text-2xl font-bold text-white mb-1">RM 2,000<span class="text-sm font-semibold">.00</span></div>
+                            <div class="text-xs font-semibold text-blue-300 mb-4 flex items-center"><i data-lucide="clock" class="w-3 h-3 mr-1"></i> 80 Jam</div>
+                            <ul class="text-[10px] text-slate-400 space-y-1.5 mt-auto list-disc pl-3">
+                                <li>Untuk calon A0 (min. 2 tahun pengalaman).</li>
+                                <li>Sijil modul ganti pengalaman 1 tahun talian atas.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition flex flex-col h-full">
+                            <h4 class="font-bold text-blue-400 text-sm mb-1">Modul JKVRP</h4>
+                            <p class="text-[10px] text-slate-300 mb-4 leading-tight">(Janakuasa VR dgn Penyegerakan)</p>
+                            <div class="text-2xl font-bold text-white mb-1">RM 2,000<span class="text-sm font-semibold">.00</span></div>
+                            <div class="text-xs font-semibold text-blue-300 mb-4 flex items-center"><i data-lucide="clock" class="w-3 h-3 mr-1"></i> 80 Jam</div>
+                            <ul class="text-[10px] text-slate-400 space-y-1.5 mt-auto list-disc pl-3">
+                                <li>Untuk calon A0 (2 tahun) atau A1 (1 tahun).</li>
+                                <li>Sijil modul ganti pengalaman 1 tahun janakuasa segerak.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition flex flex-col h-full">
+                            <h4 class="font-bold text-blue-400 text-sm mb-1">Modul MKP</h4>
+                            <p class="text-[10px] text-slate-300 mb-4 leading-tight">(Kendalian Pencawang 11kV)</p>
+                            <div class="text-2xl font-bold text-white mb-1">RM 4,800<span class="text-sm font-semibold">.00</span></div>
+                            <div class="text-xs font-semibold text-blue-300 mb-4 flex items-center"><i data-lucide="clock" class="w-3 h-3 mr-1"></i> 80 Jam</div>
+                            <ul class="text-[10px] text-slate-400 space-y-1.5 mt-auto list-disc pl-3">
+                                <li>Perlukan kompetensi Voltan Rendah & surat majikan.</li>
+                                <li>Melayakkan mohon Penjaga Jentera B0 Terhad.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-600 p-6 rounded-2xl shadow-lg hover:bg-blue-500 transition flex flex-col h-full">
+                            <h4 class="font-bold text-white text-sm mb-1 underline">EBE 2024 & PPBE 2024</h4>
+                            <p class="text-[10px] text-blue-200 mb-4 leading-tight">(Pengiktirafan ECoS Sabah)</p>
+                            <div class="text-2xl font-bold text-white mb-1">RM 185<span class="text-sm font-semibold">.00</span></div>
+                            <div class="text-xs font-semibold text-blue-200 mb-4 flex items-center"><i data-lucide="award" class="w-3 h-3 mr-1"></i> Sijil Perakuan</div>
+                            <ul class="text-[10px] text-blue-100 space-y-1.5 mt-auto list-disc pl-3">
+                                <li>Wajib untuk pengiktirafan setara ECoS Sabah.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUTANG KHAS SYARAT PENUH -->
+            <div class="mt-12 text-center">
+                <button onclick="toggleModal('modalSyarat')" class="group relative inline-flex items-center justify-center px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm uppercase tracking-widest rounded-2xl shadow-xl shadow-blue-600/30 hover:shadow-blue-600/50 hover:scale-105 transition-all duration-300">
+                    <span class="mr-2">Lihat Syarat Penuh</span>
+                    <i data-lucide="maximize-2" class="w-4 h-4 group-hover:rotate-45 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL SYARAT PENUH (Hidden by default) -->
+    <div id="modalSyarat" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[100]">
+        <div class="modal-overlay absolute w-full h-full bg-slate-900/90 backdrop-blur-sm" onclick="toggleModal('modalSyarat')"></div>
+        
+        <div class="modal-container bg-white dark:bg-navy-900 w-11/12 md:max-w-4xl mx-auto rounded-[2rem] shadow-2xl z-50 overflow-y-auto max-h-[90vh] animate-fade-in-up">
+            
+            <div class="sticky top-0 bg-white dark:bg-navy-900 z-10 px-8 py-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                <h3 class="text-2xl font-black text-navy-900 dark:text-white uppercase tracking-tight">Syarat Penuh Kursus</h3>
+                <button onclick="toggleModal('modalSyarat')" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-6 h-6 text-slate-500"></i>
+                </button>
+            </div>
+
+            <div class="px-8 py-8 text-slate-700 dark:text-slate-300 space-y-12">
+
+                <!-- SYARAT WAJIB ECoS (SEMUA KURSUS) -->
+                <div class="bg-amber-50 dark:bg-amber-900/10 p-6 rounded-2xl border-l-4 border-amber-500 border-t border-r border-b border-amber-100 dark:border-amber-800/50 shadow-sm">
+                    <h4 class="text-base font-black text-amber-800 dark:text-amber-400 mb-4 flex items-center uppercase tracking-wider">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 mr-2"></i> Syarat Wajib Pendaftaran ECoS Sabah (Bagi Semua Kursus)
+                    </h4>
+                    <ul class="list-decimal pl-5 space-y-3 text-sm text-amber-900/90 dark:text-amber-100/80 font-semibold leading-relaxed">
+                        <li>Pemohon <strong>wajib bekerja dengan syarikat elektrik</strong> yang berdaftar dengan ECoS Sabah.</li>
+                        <li>Syarikat tempat bekerja <strong>wajib ada orang kompeten yang sama taraf atau lebih tinggi</strong> dari kursus yang dipohon. <br><span class="text-xs font-normal opacity-80 italic">(Contoh: Jika memohon kursus A1, dalam syarikat perlu ada orang kompeten yang memegang sijil A1 atau lebih tinggi seperti A4, B0, B1 atau B4).</span></li>
+                        <li>Sekiranya pemohon memiliki apa-apa kompetensi Elektrik atau Solar, anda <strong>WAJIB berdaftar dengan ECoS Sabah</strong>.</li>
+                        <li>Sekiranya tuan/puan telah menyetarakan kompetensi, peringatan penting semasa pendaftaran dengan Syarikat: <strong>WAJIB menggunakan nombor kompeten ECoS</strong> dan bukannya nombor kompeten ST.</li>
+                    </ul>
+                </div>
+                
+                <!-- PW2 -->
+                <div>
+                    <h4 class="text-xl font-bold text-blue-600 dark:text-blue-400 mb-3 border-l-4 border-blue-600 pl-3">KURSUS PW2 (Pendawai Fasa Tunggal)</h4>
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 text-xs font-bold px-3 py-1 rounded-lg">YURAN: RM 2,900</span>
+                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 text-xs font-bold px-3 py-1 rounded-lg">TEMPOH: 240 JAM</span>
+                    </div>
+                    
+                    <div class="space-y-4 text-sm leading-relaxed">
+                        <div>
+                            <strong class="text-navy-900 dark:text-white block mb-1">Kelayakan Asas:</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Sebagaimana dinyatakan berdasarkan Peraturan-Peraturan Bekalan Elektrik 2024, dan mana-mana pekeliling di bawahnya.</li>
+                                <li>Warganegara Malaysia.</li>
+                                <li>Berumur tidak kurang daripada 18 tahun (pada tarikh peperiksaan).</li>
+                                <li>Tamat tingkatan lima (5) sekolah bantuan kerajaan.</li>
+                                <li>Boleh bertutur dan menulis dalam Bahasa Kebangsaan.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong class="text-navy-900 dark:text-white block mb-1">Info Program IV (Separuh Masa):</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Kursus dijalankan selama 240 jam (tidak kurang dari 6 bulan).</li>
+                                <li>Pembelajaran: Teori 200 jam dan Amali 40 jam.</li>
+                                <li>Telah menjalani sekurang-kurangnya dua (2) kali latihan pendawaian di rumah contoh sebelum menduduki peperiksaan.</li>
+                                <li>Kehadiran mestilah tidak kurang dari 90%.</li>
+                                <li>Jadual dikemukakan terlebih dahulu untuk kebenaran ECoS.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 dark:bg-blue-900/10 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30">
+                            <strong class="text-blue-800 dark:text-blue-300 block mb-1">Kelayakan Tambahan (Wajib):</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-blue-900/80 dark:text-blue-200/80">
+                                <li>Mempunyai <strong>dua (2) tahun pengalaman</strong> bekerja berkaitan pendawaian elektrik dengan kontraktor berdaftar ECoS.</li>
+                                <li>Memiliki <strong>buku log lengkap</strong> bagi tempoh 2 tahun pengalaman yang disahkan oleh orang kompeten dan majikan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PW4 -->
+                <div>
+                    <h4 class="text-xl font-bold text-blue-600 dark:text-blue-400 mb-3 border-l-4 border-blue-600 pl-3">KURSUS PW4 (Pendawai Fasa Tiga)</h4>
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 text-xs font-bold px-3 py-1 rounded-lg">YURAN: RM 2,900</span>
+                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 text-xs font-bold px-3 py-1 rounded-lg">TEMPOH: 240 JAM</span>
+                    </div>
+                    
+                    <div class="space-y-4 text-sm leading-relaxed">
+                        <div>
+                            <strong class="text-navy-900 dark:text-white block mb-1">Info Program IV (Separuh Masa):</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Tidak kurang dari 240 jam (tidak kurang dari 4 bulan) secara separuh masa (hujung minggu/kelas malam).</li>
+                                <li>Pembelajaran teori & amali serta pemahaman pengujian tidak kurang dari 20 jam seminggu.</li>
+                                <li>Pembelajaran: Teori 200 jam dan Amali 40 jam.</li>
+                                <li>Telah menjalani sekurang-kurangnya dua (2) kali latihan pendawaian di rumah contoh.</li>
+                                <li>Kehadiran mestilah tidak kurang dari 90%.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 dark:bg-blue-900/10 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30">
+                            <strong class="text-blue-800 dark:text-blue-300 block mb-1">Kelayakan Tambahan (Wajib):</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-blue-900/80 dark:text-blue-200/80">
+                                <li>Telah memegang perakuan Pendawai Fasa Tunggal (PW1/PW2) <strong>sekurang-kurangnya 1 tahun</strong>.</li>
+                                <li>Mempunyai pengalaman pendawaian fasa tiga dengan kontraktor kelas C ke atas berdaftar ECoS <strong>tidak kurang dari 1 tahun</strong>.</li>
+                                <li>Memiliki <strong>buku log lengkap</strong> bagi 1 tahun pengalaman fasa tiga disahkan oleh orang kompeten dan majikan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A0 -->
+                <div>
+                    <h4 class="text-xl font-bold text-gold-600 dark:text-gold-400 mb-3 border-l-4 border-gold-600 pl-3">KURSUS A0 (Penjaga Jentera Voltan Rendah)</h4>
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <span class="bg-gold-100 dark:bg-gold-900/40 text-gold-800 dark:text-gold-300 text-xs font-bold px-3 py-1 rounded-lg">YURAN: RM 4,100</span>
+                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 text-xs font-bold px-3 py-1 rounded-lg">TEMPOH: 480 JAM</span>
+                    </div>
+
+                    <div class="space-y-4 text-sm leading-relaxed">
+                        <div>
+                            <strong class="text-navy-900 dark:text-white block mb-1">Info Program IV (Separuh Masa):</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Tidak kurang dari 480 jam (jangka masa tidak kurang 6 bulan).</li>
+                                <li>Pembelajaran: Teori 60% dan Amali 40%.</li>
+                                <li>Kehadiran mestilah tidak kurang dari 90%.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gold-50 dark:bg-gold-900/10 p-4 rounded-xl border border-gold-100 dark:border-gold-900/30">
+                            <strong class="text-gold-800 dark:text-gold-300 block mb-2">Pilihan Kelayakan Tambahan:</strong>
+                            <div class="space-y-3">
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 1:</span>
+                                    <ul class="list-disc pl-5 text-gold-900/80 dark:text-gold-200/80">
+                                        <li>Bekerja <strong>tidak kurang dari 3 tahun</strong> dalam pengendalian kelengkapan elektrik & mengawal kelengkapan hidup.</li>
+                                        <li>Memiliki <strong>buku log lengkap</strong> yang disahkan.</li>
+                                    </ul>
+                                </div>
+                                <div class="text-center font-bold text-gold-600/50 text-xs italic">-- ATAU --</div>
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 2:</span>
+                                    <ul class="list-disc pl-5 text-gold-900/80 dark:text-gold-200/80">
+                                        <li>Memiliki perakuan PW1/PW2/PW3/PW4/PW6 <strong>ATAU</strong> Sijil Politeknik (Kej. Elektrik).</li>
+                                        <li>Pengalaman kerja <strong>tidak kurang dari 2 tahun</strong> mengendali/mengawal kelengkapan hidup.</li>
+                                        <li>Memiliki <strong>buku log lengkap</strong> yang disahkan.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A1 -->
+                <div>
+                    <h4 class="text-xl font-bold text-gold-600 dark:text-gold-400 mb-3 border-l-4 border-gold-600 pl-3">KURSUS A1 (Penjaga Jentera Talian Atas)</h4>
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <span class="bg-gold-100 dark:bg-gold-900/40 text-gold-800 dark:text-gold-300 text-xs font-bold px-3 py-1 rounded-lg">YURAN: RM 4,500</span>
+                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 text-xs font-bold px-3 py-1 rounded-lg">TEMPOH: 540 JAM</span>
+                    </div>
+
+                    <div class="space-y-4 text-sm leading-relaxed">
+                        <div>
+                            <strong class="text-navy-900 dark:text-white block mb-1">Info Program III (Separuh Masa):</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Tidak kurang dari 540 jam (jangka masa tidak kurang 6 bulan).</li>
+                                <li>Pembelajaran: Teori 60% dan Amali 40%.</li>
+                                <li>Kehadiran mestilah tidak kurang dari 90%.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gold-50 dark:bg-gold-900/10 p-4 rounded-xl border border-gold-100 dark:border-gold-900/30">
+                            <strong class="text-gold-800 dark:text-gold-300 block mb-2">Pilihan Kelayakan Tambahan:</strong>
+                            <div class="space-y-3">
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 1:</span>
+                                    <p class="text-gold-900/80 dark:text-gold-200/80">Pengalaman 3 tahun (termasuk 1 tahun talian atas) + Buku Log lengkap.</p>
+                                </div>
+                                <div class="text-center font-bold text-gold-600/50 text-xs italic">-- ATAU --</div>
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 2:</span>
+                                    <p class="text-gold-900/80 dark:text-gold-200/80">Pegang A0 + 1 tahun pengalaman talian atas VR + Buku Log lengkap.</p>
+                                </div>
+                                <div class="text-center font-bold text-gold-600/50 text-xs italic">-- ATAU --</div>
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 3:</span>
+                                    <p class="text-gold-900/80 dark:text-gold-200/80">Pegang PW + 2 tahun pengalaman (1 tahun peralatan hidup & 1 tahun talian atas VR) + Buku Log lengkap.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A4 -->
+                <div>
+                    <h4 class="text-xl font-bold text-gold-600 dark:text-gold-400 mb-3 border-l-4 border-gold-600 pl-3">KURSUS A4 (Penjaga Jentera Penyegerakan)</h4>
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <span class="bg-gold-100 dark:bg-gold-900/40 text-gold-800 dark:text-gold-300 text-xs font-bold px-3 py-1 rounded-lg">YURAN: RM 5,000</span>
+                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 text-xs font-bold px-3 py-1 rounded-lg">TEMPOH: 600 JAM</span>
+                    </div>
+
+                    <div class="space-y-4 text-sm leading-relaxed">
+                        <div>
+                            <strong class="text-navy-900 dark:text-white block mb-1">Info Program III (Separuh Masa):</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Tidak kurang dari 600 jam (jangka masa tidak kurang 10 bulan).</li>
+                                <li>Pembelajaran: Teori 60% dan Amali 40%.</li>
+                                <li>Kehadiran mestilah tidak kurang dari 90%.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gold-50 dark:bg-gold-900/10 p-4 rounded-xl border border-gold-100 dark:border-gold-900/30">
+                            <strong class="text-gold-800 dark:text-gold-300 block mb-2">Pilihan Kelayakan Tambahan:</strong>
+                            <div class="space-y-3">
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 1:</span>
+                                    <p class="text-gold-900/80 dark:text-gold-200/80">Pegang A0 + Pengalaman 1 tahun janakuasa segerak VR + 1 tahun talian atas VR + Buku Log.</p>
+                                </div>
+                                <div class="text-center font-bold text-gold-600/50 text-xs italic">-- ATAU --</div>
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 2:</span>
+                                    <p class="text-gold-900/80 dark:text-gold-200/80">Pegang A1 + Pengalaman 1 tahun janakuasa segerak VR + Buku Log.</p>
+                                </div>
+                                <div class="text-center font-bold text-gold-600/50 text-xs italic">-- ATAU --</div>
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 3:</span>
+                                    <p class="text-gold-900/80 dark:text-gold-200/80">Pegang A4-1 + Pengalaman 1 tahun janakuasa segerak VR + Buku Log.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B0 -->
+                <div>
+                    <h4 class="text-xl font-bold text-red-600 dark:text-red-400 mb-3 border-l-4 border-red-600 pl-3">KURSUS B0 (Penjaga Jentera 11kV)</h4>
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <span class="bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300 text-xs font-bold px-3 py-1 rounded-lg">YURAN: RM 18,700</span>
+                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 text-xs font-bold px-3 py-1 rounded-lg">TEMPOH: 600 JAM</span>
+                    </div>
+
+                    <div class="space-y-4 text-sm leading-relaxed">
+                        <div>
+                            <strong class="text-navy-900 dark:text-white block mb-1">Info Program II (Separuh Masa):</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Tidak kurang dari 600 jam (jangka masa tidak kurang 10 bulan).</li>
+                                <li>Pembelajaran: Teori 60% dan Amali 40%.</li>
+                                <li><strong>Kehadiran mestilah tidak kurang dari 95%.</strong></li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-50 dark:bg-red-900/10 p-4 rounded-xl border border-red-100 dark:border-red-900/30">
+                            <strong class="text-red-800 dark:text-red-400 block mb-2">Pilihan Kelayakan Tambahan:</strong>
+                            <div class="space-y-3">
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 1:</span>
+                                    <p class="text-red-900/80 dark:text-red-200/80">Pegang A4 + Pengalaman 2 tahun sistem Voltan Tinggi (VT) + Buku Log.</p>
+                                </div>
+                                <div class="text-center font-bold text-red-600/50 text-xs italic">-- ATAU --</div>
+                                <div>
+                                    <span class="font-bold text-navy-900 dark:text-white">Pilihan 2:</span>
+                                    <p class="text-red-900/80 dark:text-red-200/80">Pegang B0-1 + Pengalaman 1 tahun janakuasa segerak VR + Buku Log.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODUL KHAS -->
+                <div>
+                    <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-6 border-l-4 border-slate-500 pl-3 uppercase">MODUL KHAS / PENDEK</h4>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- TAVR -->
+                        <div class="bg-slate-50 dark:bg-navy-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <h5 class="font-bold text-blue-600 dark:text-blue-400 text-lg mb-1">Modul TAVR</h5>
+                            <p class="text-xs text-slate-500 mb-3">(Talian Atas Voltan Rendah)</p>
+                            <div class="flex gap-2 mb-3">
+                                <span class="bg-white dark:bg-navy-900 text-navy-900 dark:text-white text-[10px] font-bold px-2 py-1 rounded border border-slate-200 dark:border-slate-700">RM 2,000</span>
+                                <span class="bg-white dark:bg-navy-900 text-navy-900 dark:text-white text-[10px] font-bold px-2 py-1 rounded border border-slate-200 dark:border-slate-700">80 JAM</span>
+                            </div>
+                            <ul class="text-sm list-disc pl-4 space-y-2 text-slate-600 dark:text-slate-400">
+                                <li>Pegang perakuan A0 tidak kurang dari dua (2) tahun.</li>
+                                <li>Buku log lengkap yang disahkan.</li>
+                                <li><strong class="text-amber-600 dark:text-amber-400">Nota:</strong> Bagi calon persendirian. Sijil bertindak sebagai ganti pengalaman 1 tahun talian atas (Tidak boleh guna terus untuk layak ke kursus A1).</li>
+                            </ul>
+                        </div>
+
+                        <!-- JKVR -->
+                        <div class="bg-slate-50 dark:bg-navy-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <h5 class="font-bold text-blue-600 dark:text-blue-400 text-lg mb-1">Modul JKVRP</h5>
+                            <p class="text-xs text-slate-500 mb-3">(Janakuasa VR Penyegerakan)</p>
+                            <div class="flex gap-2 mb-3">
+                                <span class="bg-white dark:bg-navy-900 text-navy-900 dark:text-white text-[10px] font-bold px-2 py-1 rounded border border-slate-200 dark:border-slate-700">RM 2,000</span>
+                                <span class="bg-white dark:bg-navy-900 text-navy-900 dark:text-white text-[10px] font-bold px-2 py-1 rounded border border-slate-200 dark:border-slate-700">80 JAM</span>
+                            </div>
+                            <ul class="text-sm list-disc pl-4 space-y-2 text-slate-600 dark:text-slate-400">
+                                <li>Pegang perakuan A0 (min. 2 tahun) <strong>ATAU</strong> A1 (min. 1 tahun).</li>
+                                <li>Buku log lengkap yang disahkan.</li>
+                                <li><strong class="text-amber-600 dark:text-amber-400">Nota:</strong> Sijil bertindak sebagai ganti pengalaman 1 tahun janakuasa penyegerakan (Tidak boleh guna terus untuk layak ke A4).</li>
+                            </ul>
+                        </div>
+
+                        <!-- MKP -->
+                        <div class="bg-slate-50 dark:bg-navy-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 md:col-span-2">
+                            <h5 class="font-bold text-blue-600 dark:text-blue-400 text-lg mb-1">Modul MKP</h5>
+                            <p class="text-xs text-slate-500 mb-3">(Kendalian Pencawang 11kV) - 20 Calon/Sesi | 2 Sesi Setahun</p>
+                            <div class="flex gap-2 mb-4">
+                                <span class="bg-white dark:bg-navy-900 text-navy-900 dark:text-white text-[10px] font-bold px-2 py-1 rounded border border-slate-200 dark:border-slate-700">RM 4,800</span>
+                                <span class="bg-white dark:bg-navy-900 text-navy-900 dark:text-white text-[10px] font-bold px-2 py-1 rounded border border-slate-200 dark:border-slate-700">80 JAM</span>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-600 dark:text-slate-400">
+                                <div>
+                                    <strong class="text-navy-900 dark:text-white block mb-1">Kelayakan Utama:</strong>
+                                    <ul class="list-disc pl-4 space-y-1">
+                                        <li>Warganegara, 20+ tahun, Tamat Tingkatan 5.</li>
+                                        <li>Pegang perakuan VR dan berdaftar dengan ECoS.</li>
+                                        <li>Surat pengesahan majikan mengenai keperluan sebagai Penjaga Jentera Terhad.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <strong class="text-navy-900 dark:text-white block mb-1">Pengalaman & Kelebihan:</strong>
+                                    <ul class="list-disc pl-4 space-y-1">
+                                        <li>Pengalaman minimum 3 tahun mengawal kelengkapan hidup + Buku log lengkap.</li>
+                                        <li><strong class="text-green-600 dark:text-green-400">Kelebihan:</strong> Sijil melayakkan pemegang memohon perakuan <strong>Penjaga Jentera B0 Terhad</strong>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ENAKMEN -->
+                        <div class="bg-blue-600 p-6 rounded-2xl border border-blue-500 shadow-lg md:col-span-2 text-white">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                                <div>
+                                    <h5 class="font-black text-xl mb-1">Modul EBE 2024 & PPBE 2024</h5>
+                                    <p class="text-xs text-blue-200">Enakmen Bekalan Elektrik 2024 (Kuasa: Suruhanjaya Tenaga Sabah - ECoS)</p>
+                                </div>
+                                <span class="bg-white text-blue-800 text-xs font-black px-3 py-1.5 rounded-lg mt-3 md:mt-0">YURAN: RM 185</span>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6 text-sm text-blue-50">
+                                <div>
+                                    <strong class="block mb-2 text-white border-b border-blue-400/50 pb-1">Tujuan Modul:</strong>
+                                    <p class="mb-2">Untuk mendapat <strong class="text-amber-300">pengiktirafan Setara daripada ECoS Sabah</strong> bagi orang kompeten sedia ada.</p>
+                                    <p>Enakmen ini digubal untuk memastikan bekalan dan pemasangan elektrik di Sabah stabil, selamat, serta mematuhi standard ECoS.</p>
+                                </div>
+                                <div>
+                                    <strong class="block mb-2 text-white border-b border-blue-400/50 pb-1">Info Pelaksanaan:</strong>
+                                    <ul class="list-disc pl-4 space-y-1">
+                                        <li>Dijalankan secara bersiri (Siri 1 hingga siri seterusnya bermula Januari 2015).</li>
+                                        <li>Pegawai Penyelaras: <strong>En. Norazmi bin Ali</strong>.</li>
+                                        <li>IKBN Kinarut merupakan antara institusi ditauliahkan untuk menjalankan modul ini.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="sticky bottom-0 bg-slate-50 dark:bg-navy-950 px-8 py-4 border-t border-slate-200 dark:border-slate-800 text-right">
+                <button onclick="toggleModal('modalSyarat')" class="px-6 py-2 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white rounded-lg font-bold hover:bg-slate-300 dark:hover:bg-slate-600 transition">Tutup Syarat Penuh</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-white dark:bg-navy-950 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 dark:text-blue-400 font-bold text-xs uppercase tracking-widest">Pusat Bantuan</span>
+                <h2 class="text-3xl md:text-4xl font-black text-navy-900 dark:text-white mt-2">Soalan Lazim</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div class="bg-slate-50 dark:bg-navy-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 faq-item">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-navy-900 dark:text-white pr-4">1. Apakah syarat mengikuti kursus A1 & Berapa Projek Buku Log?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white dark:bg-navy-950 px-6">
+                        <div class="pb-6 text-sm text-slate-600 dark:text-slate-400 leading-relaxed space-y-3">
+                            <p><strong>Syarat Utama:</strong> Perlu ada pengalaman talian atas (overhead lines) selama satu (1) tahun bekerja di syarikat yang berdaftar dengan ECoS dan memiliki buku log.</p>
+                            <p><strong>Buku Log:</strong> Mesti mempunyai sekurang-kurangnya <strong>10 projek</strong> yang lengkap.</p>
+                            <p><strong>Proses Temuduga:</strong> Akan dibuat sebanyak 2 kali:
+                                <br>1. Temuduga oleh pegawai/pengajar Jabatan Elektrik IKBN Kinarut.
+                                <br>2. Secara rawak ECoS akan menghubungi pemohon terus.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-slate-50 dark:bg-navy-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 faq-item">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-navy-900 dark:text-white pr-4">2. Adakah pemohon dari WP Labuan boleh memohon?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white dark:bg-navy-950 px-6">
+                        <div class="pb-6 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Boleh. Ini kerana pihak Suruhanjaya Tenaga (ST) masih mengiktiraf IKBN Kinarut sebagai pusat bertauliah mereka.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-slate-50 dark:bg-navy-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 faq-item">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-navy-900 dark:text-white pr-4">3. Bolehkah saya memohon jika tidak memiliki SPM atau Sijil Tingkatan 5?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white dark:bg-navy-950 px-6">
+                        <div class="pb-6 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Tidak boleh. Syarat wajib perlu memiliki sekurang-kurangnya tamat Tingkatan 5 atau memiliki sijil SPM.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-slate-50 dark:bg-navy-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 faq-item">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-navy-900 dark:text-white pr-4">4. Bolehkah dikecualikan modul TAVR dan JKVR jika ada pengalaman?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white dark:bg-navy-950 px-6">
+                        <div class="pb-6 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Boleh, dengan syarat anda perlu meyakinkan Pengajar yang menemuduga anda dan pihak ECoS melalui Buku Log dan persiapan jawapan tanpa meragukan. Jika didapati anda tidak memiliki pengalaman yang mencukupi, anda tidak boleh mengecualikan modul ini.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-slate-50 dark:bg-navy-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 faq-item">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-navy-900 dark:text-white pr-4">5. Saya bukan Warganegara Malaysia, bolehkah memohon?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white dark:bg-navy-950 px-6">
+                        <div class="pb-6 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Tidak tuan. Syaratnya perlu warganegara Malaysia.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q6 BARU -->
+                <div class="bg-slate-50 dark:bg-navy-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 faq-item">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-navy-900 dark:text-white pr-4">6. Bilakah tarikh sebenar kelas akan bermula?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white dark:bg-navy-950 px-6">
+                        <div class="pb-6 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Pusat bertauliah kami mempraktikkan sistem permohonan sepanjang tahun. <strong>Kelas akan bermula dengan serta-merta apabila kuota peserta mencukupi (antara 20 hingga 25 orang)</strong> bagi satu-satu kursus. Oleh itu, sila hantar permohonan awal untuk *chop* tempat anda.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q7 BARU -->
+                <div class="bg-slate-50 dark:bg-navy-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 faq-item">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-navy-900 dark:text-white pr-4">7. Bagaimana saya hendak tahu permohonan saya diterima atau ditolak?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-white dark:bg-navy-950 px-6">
+                        <div class="pb-6 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Selepas anda menghantar maklumat di Google Form, pihak Urusetia akan membuat saringan awal. Jika dokumen dan kelayakan anda tepat, <strong>urusetia akan menghubungi anda melalui WhatsApp atau panggilan</strong> untuk menetapkan tarikh temuduga. Jika tiada maklumbalas dalam masa sebulan, dokumen anda mungkin tidak lengkap.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location (Google Maps) -->
+    <section id="lokasi" class="py-24 bg-slate-50 dark:bg-navy-900/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 items-center">
+                <div class="md:col-span-1">
+                    <h2 class="text-3xl font-black text-navy-900 dark:text-white mb-6">Lokasi Kampus</h2>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed italic mb-8">
+                        Jabatan Elektrik IKBN Kinarut terletak di lokasi strategik Papar, Sabah, sedia melahirkan pakar teknikal unggul.
+                    </p>
+                    <div class="flex items-center space-x-4 p-4 bg-white dark:bg-navy-900 rounded-2xl shadow-sm">
+                        <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Alamat</span>
+                            <span class="text-sm font-bold text-navy-900 dark:text-white">Kinarut, Papar, Sabah</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-2 h-96 rounded-[2.5rem] overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl">
+                    <iframe src="https://maps.google.com/maps?q=5.806556,116.032528&hl=ms&z=16&output=embed" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Contacts (DIKEMASKINI: Asingkan Borang & WhatsApp) -->
+    <section id="daftar" class="py-24 bg-white dark:bg-navy-950 transition-colors duration-300 border-t border-slate-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center mb-12 md:mb-16">
+                <span class="bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 px-4 py-2 rounded-full border border-green-200 dark:border-green-800 font-black text-[10px] sm:text-xs uppercase tracking-widest inline-block mb-4">
+                    <i data-lucide="laptop" class="inline w-3 h-3 sm:w-4 sm:h-4 mr-1"></i> Fasa Terakhir: Hantar Permohonan Online
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-navy-900 dark:text-white">Pautan Borang Google Form</h2>
+                <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Pilih pautan di bawah mengikut kursus yang anda ingin mohon. Pastikan borang fizikal (PDF) sedia untuk dimuat naik.</p>
+            </div>
+
+            <!-- BAHAGIAN A: PAUTAN BORANG SAHAJA -->
+            <div class="grid md:grid-cols-2 gap-8 mb-24">
+                
+                <!-- Borang Pendawai -->
+                <div class="bg-slate-50 dark:bg-navy-900 p-8 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
+                                <i data-lucide="zap" class="text-blue-600 dark:text-blue-400 w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-navy-900 dark:text-white">Kumpulan Pendawai</h3>
+                        </div>
+                        <div class="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 p-4 rounded-r-xl mb-6">
+                            <p class="text-sm text-amber-800 dark:text-amber-400 font-semibold leading-relaxed">
+                                <i data-lucide="info" class="w-4 h-4 inline mr-1 -mt-0.5"></i> Borang permohonan online tidak disediakan buat masa ini. Sila hubungi Pegawai Urusetia untuk pertanyaan borang.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#urusetia-pw" class="flex justify-between items-center w-full bg-blue-600 text-white p-5 rounded-2xl hover:bg-blue-700 hover:shadow-lg transition group">
+                        <span class="font-bold text-lg">Hubungi Urusetia PW</span>
+                        <div class="bg-white/20 p-2 rounded-lg group-hover:bg-white/30 transition-colors">
+                            <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Borang Penjaga Jentera -->
+                <div class="bg-slate-50 dark:bg-navy-900 p-8 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-lg">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="p-3 bg-gold-100 dark:bg-gold-900/30 rounded-xl">
+                            <i data-lucide="settings" class="text-gold-600 dark:text-gold-400 w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-navy-900 dark:text-white">Penjaga Jentera & Modul</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="https://forms.gle/TxeWoVSNXjxzRgV26" target="_blank" class="bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-700 p-4 rounded-xl text-center hover:border-gold-500 hover:shadow-md transition group">
+                            <span class="font-bold text-navy-900 dark:text-white block mb-1">Kursus A0</span>
+                            <span class="text-[10px] text-slate-500 group-hover:text-gold-500">Buka Borang &rarr;</span>
+                        </a>
+                        <a href="https://forms.gle/K4M5kTzdJqzmtHr79" target="_blank" class="bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-700 p-4 rounded-xl text-center hover:border-gold-500 hover:shadow-md transition group">
+                            <span class="font-bold text-navy-900 dark:text-white block mb-1">Kursus A1</span>
+                            <span class="text-[10px] text-slate-500 group-hover:text-gold-500">Buka Borang &rarr;</span>
+                        </a>
+                        <a href="https://forms.gle/UVgUmKMjfUTSjgjP7" target="_blank" class="bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-700 p-4 rounded-xl text-center hover:border-gold-500 hover:shadow-md transition group">
+                            <span class="font-bold text-navy-900 dark:text-white block mb-1">Kursus A4</span>
+                            <span class="text-[10px] text-slate-500 group-hover:text-gold-500">Buka Borang &rarr;</span>
+                        </a>
+                        <a href="https://forms.gle/XNw6V6bRYBWJhRAy6" target="_blank" class="bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-700 p-4 rounded-xl text-center hover:border-gold-500 hover:shadow-md transition group">
+                            <span class="font-bold text-navy-900 dark:text-white block mb-1">Kursus B0</span>
+                            <span class="text-[10px] text-slate-500 group-hover:text-gold-500">Buka Borang &rarr;</span>
+                        </a>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2 justify-center">
+                        <a href="https://forms.gle/JhL6ddTkUQBMCFn5A" target="_blank" class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-navy-950 px-3 py-2 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Modul TAVR</a>
+                        <a href="https://forms.gle/KToXxsPJX5kCKAdEA" target="_blank" class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-navy-950 px-3 py-2 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Modul JKVRP</a>
+                        <a href="https://forms.gle/rqAx3vhxXW1z8ctP6" target="_blank" class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-navy-950 px-3 py-2 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Modul MKP</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAHAGIAN B: WHATSAPP DENGAN AMARAN -->
+            <div class="border-t-2 border-dashed border-slate-200 dark:border-slate-800 pt-16">
+                <div class="bg-red-50 dark:bg-red-900/10 border-l-4 border-red-500 p-6 rounded-r-2xl mb-12 max-w-3xl mx-auto text-center md:text-left flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="info" class="w-8 h-8 text-red-500"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-black text-red-700 dark:text-red-400 mb-2">Sila Baca Syarat & FAQ Sebelum WhatsApp!</h4>
+                        <p class="text-sm text-red-600/80 dark:text-red-300/80 leading-relaxed">
+                            90% jawapan kepada pertanyaan anda telah dijawab di bahagian <strong>Syarat Kelayakan</strong> dan <strong>Soalan Lazim (FAQ)</strong> di laman web ini. Jika anda mempunyai masalah teknikal borang atau soalan spesifik yang tiada di laman web, barulah hubungi nombor di bawah.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8 opacity-90 hover:opacity-100 transition-opacity">
+                    <!-- PW -->
+                    <div id="urusetia-pw" class="p-8 rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 text-center scroll-mt-28">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-2">Urusetia Pendawai (PW)</span>
+                        <div class="space-y-3 mt-6">
+                            <a href="https://wa.me/60123119108?text=Salam%20Tuan,%20saya%20telah%20membaca%20syarat%20di%20laman%20web%20dan%20ada%20soalan%20mengenai%20kursus%20PW." target="_blank" class="flex flex-col p-3 bg-slate-50 dark:bg-navy-950 rounded-xl hover:bg-green-50 dark:hover:bg-green-900/20 transition group border border-transparent hover:border-green-200">
+                                <span class="font-bold text-navy-900 dark:text-white">En. Mohamed Hanif</span>
+                                <span class="text-sm text-slate-500 group-hover:text-green-600 dark:group-hover:text-green-400"><i data-lucide="message-circle" class="w-3 h-3 inline mr-1"></i> WhatsApp</span>
+                            </a>
+                            <a href="https://wa.me/60166306121?text=Salam%20Tuan,%20saya%20telah%20membaca%20syarat%20di%20laman%20web%20dan%20ada%20soalan%20mengenai%20kursus%20PW." target="_blank" class="flex flex-col p-3 bg-slate-50 dark:bg-navy-950 rounded-xl hover:bg-green-50 dark:hover:bg-green-900/20 transition group border border-transparent hover:border-green-200">
+                                <span class="font-bold text-navy-900 dark:text-white">En. Asyrul Bin Asri</span>
+                                <span class="text-sm text-slate-500 group-hover:text-green-600 dark:group-hover:text-green-400"><i data-lucide="message-circle" class="w-3 h-3 inline mr-1"></i> WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Norazmi -->
+                    <div class="p-8 rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 text-center">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-2">Urusetia A0 / A1 / TAVR</span>
+                        <h4 class="text-xl font-black text-navy-900 dark:text-white mt-4">En. Norazmi Bin Ali</h4>
+                        <a href="https://wa.me/60195807494?text=Salam%20Tuan,%20saya%20telah%20membaca%20syarat%20di%20laman%20web%20dan%20ada%20soalan%20spesifik." target="_blank" class="inline-flex items-center justify-center w-full mt-6 bg-green-500 text-white p-3 rounded-xl font-bold hover:bg-green-600 transition">
+                            <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i> WhatsApp
+                        </a>
+                        <!-- Pautan Khas WhatsApp untuk Modul Enakmen -->
+                        <a href="https://wa.me/60195807494?text=Salam%20Tuan,%20saya%20berminat%20untuk%20mendapatkan%20borang%20pendaftaran%20Modul%20Enakmen." target="_blank" class="inline-flex items-center justify-center w-full mt-2 bg-slate-800 text-white p-2 rounded-xl text-xs font-bold hover:bg-slate-700 transition">
+                            Dapatkan Borang Enakmen
+                        </a>
+                    </div>
+
+                    <!-- Jais -->
+                    <div class="p-8 rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 text-center">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-2">Urusetia A4 / B0 / JKVR / MKP</span>
+                        <h4 class="text-xl font-black text-navy-900 dark:text-white mt-4">En. Muhamad Jais</h4>
+                        <a href="https://wa.me/60178986747?text=Salam%20Tuan,%20saya%20telah%20membaca%20syarat%20di%20laman%20web%20dan%20ada%20soalan%20spesifik." target="_blank" class="inline-flex items-center justify-center w-full mt-6 bg-green-500 text-white p-3 rounded-xl font-bold hover:bg-green-600 transition">
+                            <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Management Head (No Phone Number as requested) -->
+            <div class="mt-20 bg-navy-900 dark:bg-black p-12 rounded-[3rem] text-center relative overflow-hidden group">
+                <div class="relative z-10">
+                    <span class="text-blue-500 text-[10px] font-black uppercase tracking-[0.5em] block mb-4">Ketua Jabatan Elektrik</span>
+                    <h2 class="text-white text-2xl md:text-3xl font-black tracking-tight mb-2">En. Mohd Yasser Bin Ayob</h2>
+                    <p class="text-slate-500 text-xs italic">Menjamin Standard Latihan Kompetensi Kebangsaan</p>
+                </div>
+                <!-- Artistic Logo in Background -->
+                <i data-lucide="award" class="absolute -right-10 -bottom-10 w-64 h-64 text-white/5 group-hover:text-blue-500/10 transition-colors duration-700"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANTI CORRUPTION SECTION (TOLAK RASUAH) -->
+    <section class="py-16 bg-red-50 dark:bg-red-950 border-y border-red-100 dark:border-red-900/50">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-2xl md:text-3xl font-black text-red-700 dark:text-red-500 mb-4 tracking-tight uppercase">"TIDAK BERTOLAK ANSUR TERHADAP RASUAH"</h2>
+            <p class="text-sm md:text-base text-red-900/80 dark:text-red-200/80 leading-relaxed font-medium max-w-3xl mx-auto">
+                Segala bentuk sogokan, imbuhan, atau percubaan mempengaruhi proses pemilihan kursus ini adalah satu jenayah berat. Sebarang perlakuan rasuah akan mengakibatkan permohonan dibatalkan serta-merta dan laporan akan dibuat kepada pihak berkuasa (SPRM). <strong>Jangan gadaikan integriti anda demi sekeping sijil.</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" onclick="scrollToTop()" class="fixed bottom-8 right-8 p-4 bg-blue-600 text-white rounded-full shadow-2xl hover:bg-blue-700 transition-all z-50 hover:-translate-y-1">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Audio Guide Button -->
+    <button id="audioGuideBtn" onclick="toggleAudioGuide()" class="fixed bottom-8 left-8 p-4 bg-navy-900 dark:bg-slate-800 text-white rounded-full shadow-2xl hover:bg-navy-800 transition-all z-50 flex items-center space-x-3 border border-slate-700 group animate-bounce cursor-pointer">
+        <div id="playIcon">
+            <i data-lucide="volume-2" class="w-6 h-6 text-gold-400 group-hover:scale-110 transition-transform"></i>
+        </div>
+        <div id="stopIcon" class="hidden">
+            <i data-lucide="square" class="w-6 h-6 text-white group-hover:scale-110 transition-transform"></i>
+        </div>
+        <span id="audioBtnText" class="text-xs font-bold hidden sm:block pr-2">Panduan Suara</span>
+    </button>
+
+    <!-- Footer (No Office Phone as requested) -->
+    <footer class="bg-white dark:bg-navy-900 py-16 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex flex-wrap justify-center gap-6 md:gap-8 mb-10 opacity-70 grayscale hover:grayscale-0 hover:opacity-100 transition duration-500">
+                <div class="bg-white p-2 rounded-lg shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Coat_of_arms_of_Malaysia.svg/100px-Coat_of_arms_of_Malaysia.svg.png" alt="Jata" class="h-8 md:h-10 w-auto">
+                </div>
+                <div class="bg-white p-2 rounded-lg shadow-sm">
+                    <img src="https://vectorise.net/logo/wp-content/uploads/2013/10/Logo-Kementerian-Belia-Sukan-KBS.png" alt="KBS" class="h-8 md:h-10 w-auto">
+                </div>
+                <div class="bg-white p-2 rounded-lg shadow-sm">
+                    <img src="https://www.mytc.gov.my/images/hotels/hotel_5083_dnemcnybk17qiszgkr56.png" alt="IKBN" class="h-8 md:h-10 w-auto">
+                </div>
+            </div>
+            <p class="font-bold text-navy-900 dark:text-blue-400 uppercase tracking-[0.3em] md:tracking-[0.4em] mb-4 text-[10px] md:text-xs">Jabatan Elektrik IKBN Kinarut</p>
+            <p class="text-[9px] md:text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-widest">&copy; 2026 IKBN Kinarut. Hak Cipta Terpelihara.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Dark Mode Logic
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+
+        // Check local storage for theme
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // FAQ Toggle Logic
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            
+            // Close others
+            document.querySelectorAll('.faq-item').forEach(el => {
+                if (el !== item) el.classList.remove('faq-active');
+            });
+
+            // Toggle current
+            item.classList.toggle('faq-active');
+        }
+
+        // Modal Logic
+        function toggleModal(modalID){
+            const modal = document.getElementById(modalID);
+            const body = document.querySelector('body');
+            
+            modal.classList.toggle('opacity-0');
+            modal.classList.toggle('pointer-events-none');
+            body.classList.toggle('modal-active');
+        }
+
+        // Scroll Logic (Back to Top & Progress Bar)
+        const backToTopBtn = document.getElementById('backToTop');
+        const progressBar = document.getElementById('scrollProgress');
+        
+        window.onscroll = function() {
+            // Scroll Progress Bar Update
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + '%';
+
+            // Back to top button visibility
+            if (winScroll > 500) {
+                backToTopBtn.style.display = "block";
+                setTimeout(() => backToTopBtn.style.opacity = "1", 10);
+            } else {
+                backToTopBtn.style.opacity = "0";
+                setTimeout(() => backToTopBtn.style.display = "none", 300);
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // AI Audio Guide Logic (Web Speech API)
+        let isPlayingAudio = false;
+        let hasPlayedAuto = false;
+        const synth = window.speechSynthesis;
+
+        function toggleAudioGuide() {
+            const btn = document.getElementById('audioGuideBtn');
+            const playIcon = document.getElementById('playIcon');
+            const stopIcon = document.getElementById('stopIcon');
+            const btnText = document.getElementById('audioBtnText');
+
+            if (isPlayingAudio) {
+                synth.cancel(); // Stop playing
+                isPlayingAudio = false;
+                btn.classList.add('animate-bounce', 'bg-navy-900', 'dark:bg-slate-800');
+                btn.classList.remove('bg-blue-600', 'border-blue-400');
+                playIcon.classList.remove('hidden');
+                stopIcon.classList.add('hidden');
+                if(btnText) btnText.innerText = "Panduan Suara";
+                return;
+            }
+
+            // Teks panduan yang akan dibaca oleh AI
+            const panduanText = "Salam dan salam sejahtera. Selamat datang ke Portal Rasmi Kompetensi Elektrik I K B N Kinarut. Untuk permohonan yang sempurna, sila ikuti empat langkah mudah. Pertama, semak syarat kelayakan anda dengan teliti. Kedua, sediakan salinan dokumen penting dan buku log pengalaman anda. Ketiga, muat turun dan isikan borang fizikal dengan lengkap. Akhir sekali, imbas borang tersebut menjadi P D F dan hantar melalui pautan Google Form di bahagian bawah laman web ini. Sila baca soalan lazim jika ada sebarang kemusykilan. Terima kasih dan semoga berjaya.";
+
+            const utterance = new SpeechSynthesisUtterance(panduanText);
+            utterance.lang = 'ms-MY'; // Set bahasa Melayu
+            utterance.rate = 0.95; // Kelajuan bacaan
+            utterance.pitch = 1.0; // Nada suara
+
+            utterance.onstart = () => {
+                isPlayingAudio = true;
+                btn.classList.remove('animate-bounce', 'bg-navy-900', 'dark:bg-slate-800');
+                btn.classList.add('bg-blue-600', 'border-blue-400');
+                playIcon.classList.add('hidden');
+                stopIcon.classList.remove('hidden');
+                if(btnText) btnText.innerText = "Hentikan Suara";
+            };
+
+            const resetAudioUI = () => {
+                isPlayingAudio = false;
+                btn.classList.add('animate-bounce', 'bg-navy-900', 'dark:bg-slate-800');
+                btn.classList.remove('bg-blue-600', 'border-blue-400');
+                playIcon.classList.remove('hidden');
+                stopIcon.classList.add('hidden');
+                if(btnText) btnText.innerText = "Panduan Suara";
+            };
+
+            utterance.onend = resetAudioUI;
+            utterance.onerror = resetAudioUI;
+
+            synth.speak(utterance);
+        }
+
+        // Auto-play pada interaksi/klik pertama
+        document.body.addEventListener('click', function() {
+            if (!hasPlayedAuto && !isPlayingAudio) {
+                setTimeout(() => {
+                    toggleAudioGuide();
+                }, 500);
+                hasPlayedAuto = true;
+            }
+        }, { once: true });
+
+        // Fungsi Smart Feature: Semak Kelayakan Pantas
+        function semakKelayakan() {
+            const asas = document.getElementById('kelayakanAsas').value;
+            const pengalaman = document.getElementById('pengalamanKerja').value;
+            const hasilDiv = document.getElementById('hasilSemakan');
+
+            // Reset classes
+            hasilDiv.className = "mt-6 text-left text-sm backdrop-blur-sm transition-all duration-300 shadow-inner p-5 rounded-2xl border";
+
+            if(!asas || !pengalaman) {
+                hasilDiv.innerHTML = "<div class='flex items-center'><i data-lucide='alert-circle' class='w-5 h-5 mr-2 flex-shrink-0'></i> Sila lengkapkan pilihan Kelayakan dan Pengalaman di atas untuk membuat semakan.</div>";
+                hasilDiv.classList.add('bg-amber-500/20', 'border-amber-400', 'text-amber-800', 'dark:text-amber-200');
+                hasilDiv.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            let saranan = "";
+            let layak = true;
+
+            if(asas === 'spm') {
+                if(pengalaman == "3") saranan = "Memandangkan anda mempunyai pengalaman 3 tahun ke atas, anda layak memohon <strong>A0 (Penjaga Jentera Voltan Rendah)</strong>. Anda juga boleh memohon <strong>PW2 (Pendawai Fasa Tunggal)</strong>.";
+                else if(pengalaman == "1") saranan = "Berdasarkan pengalaman 1-2 tahun anda, anda disarankan memohon <strong>PW2 (Pendawai Fasa Tunggal)</strong> tertakluk kepada pengesahan Buku Log.";
+                else { saranan = "Untuk memohon kursus persendirian ST/ECoS, anda perlu sekurang-kurangnya 1 hingga 2 tahun pengalaman kerja (Buku Log) dengan syarikat berdaftar."; layak = false; }
+            } 
+            else if(asas === 'pw2') {
+                if(pengalaman == "1" || pengalaman == "3") saranan = "Tahniah! Anda sudah layak memohon <strong>PW4 (Pendawai Fasa Tiga)</strong> jika pengalaman anda melibatkan kerja pendawaian 3 Fasa.";
+                else { saranan = "Teruskan kumpul pengalaman sekurang-kurangnya 1 tahun dalam pendawaian 3 Fasa untuk melayakkan anda ke PW4."; layak = false; }
+            } 
+            else if(asas === 'a0') {
+                if(pengalaman == "1" || pengalaman == "3") saranan = "Anda layak menyambung ke kursus <strong>A1 (Talian Atas)</strong> atau mengambil sijil kemahiran <strong>Modul JKVRP / Modul TAVR</strong>.";
+                else { saranan = "Anda perlu mempunyai sekurang-kurangnya 1 tahun pengalaman khusus berkaitan Talian Atas atau Janakuasa untuk dinaik taraf."; layak = false; }
+            }
+            else if(asas === 'a1') {
+                if(pengalaman == "1" || pengalaman == "3") saranan = "Anda layak memohon peringkat seterusnya iaitu <strong>A4 (Penyegerakan)</strong> dengan syarat pengalaman anda melibatkan Janakuasa Segerak.";
+                else { saranan = "Kumpul pengalaman 1 tahun dalam Janakuasa Segerak untuk layak memohon ke A4."; layak = false; }
+            }
+            else if(asas === 'a4') {
+                if(pengalaman == "3") saranan = "Hebat! Anda memenuhi syarat awal untuk memohon perakuan <strong>B0 11kV (Voltan Tinggi)</strong> tertakluk kepada pengesahan 2 tahun pengalaman sistem VT.";
+                else { saranan = "Sila lengkapkan minimum 2 tahun pengalaman kerja melibatkan sistem Voltan Tinggi (VT) terlebih dahulu untuk memohon B0."; layak = false; }
+            }
+
+            if(layak) {
+                hasilDiv.innerHTML = `<div class='flex items-start'><i data-lucide='check-circle-2' class='w-5 h-5 mr-3 mt-0.5 flex-shrink-0 text-green-400'></i> <div><span class='font-bold block mb-1'>Hasil Semakan AI:</span> ${saranan} <br><br><a href='#kursus' class='underline font-bold hover:text-white'>Lihat Senarai Kursus Di Bawah &darr;</a></div></div>`;
+                hasilDiv.classList.add('bg-green-500/20', 'border-green-400', 'text-green-900', 'dark:text-green-100');
+            } else {
+                hasilDiv.innerHTML = `<div class='flex items-start'><i data-lucide='info' class='w-5 h-5 mr-3 mt-0.5 flex-shrink-0 text-blue-400'></i> <div><span class='font-bold block mb-1'>Maklumat Semakan:</span> ${saranan}</div></div>`;
+                hasilDiv.classList.add('bg-blue-500/20', 'border-blue-400', 'text-blue-900', 'dark:text-blue-100');
+            }
+            
+            hasilDiv.classList.remove('hidden');
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
